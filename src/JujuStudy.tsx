@@ -475,7 +475,46 @@ export function JujuStudy() {
     }
     return [];
   });
+const [customSubjects, setCustomSubjects] = useState<string[]>(() => {
+  try {
+    const saved = localStorage.getItem(CUSTOM_SUBJECTS_KEY);
+    const parsed = saved ? JSON.parse(saved) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+});
 
+const [newSubjectName, setNewSubjectName] = useState('');
+
+const allSubjects = useMemo(() => {
+  return Array.from(new Set([...DEFAULT_SUBJECTS, ...customSubjects]));
+}, [customSubjects]);
+
+useEffect(() => {
+  try {
+    localStorage.setItem(CUSTOM_SUBJECTS_KEY, JSON.stringify(customSubjects));
+  } catch {
+    // تجاهل أخطاء التخزين المحلي إن وجدت
+  }
+}, [customSubjects]);
+
+const handleAddSubject = () => {
+  const cleaned = newSubjectName.trim();
+  if (!cleaned) return;
+  if (!allSubjects.includes(cleaned)) {
+    setCustomSubjects((prev) => [...prev, cleaned]);
+  }
+  setNewSubjectName('');
+};
+
+const handleDeleteSubject = (subjectToDelete: string) => {
+  if (DEFAULT_SUBJECTS.includes(subjectToDelete)) return;
+
+  setCustomSubjects((prev) => prev.filter((subj) => subj !== subjectToDelete));
+  setSelectedSubject((prev) => (prev === subjectToDelete ? 'مراجعة عامة' : prev));
+  setSubjectFilter((prev) => (prev === subjectToDelete ? 'الكل' : prev));
+};
   // Navigation & Focus Mode
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
