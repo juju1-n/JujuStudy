@@ -292,10 +292,10 @@ function getGreetingArabic(hour: number): string {
 
 function parseNamesInput(raw: string): string[] {
   return raw
-    .split(/[
-,،]+/)
+    .split(/[,\n،]+/)
     .map((item) => item.trim())
     .filter((item) => item.length > 0);
+
 }
 
 // Web Audio Notification Synthesizer
