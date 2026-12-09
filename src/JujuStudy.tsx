@@ -1273,7 +1273,7 @@ const handleDeleteSubject = (subjectToDelete: string) => {
 
     // Subject breakdown
     const subjectMap: Record<string, number> = {};
-    SUBJECTS.forEach((subj) => {
+    allSubjects.forEach((subj) => {
       subjectMap[subj] = 0;
     });
 
@@ -2429,7 +2429,7 @@ const handleDeleteSubject = (subjectToDelete: string) => {
               {/* Filters Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  {(['الكل', ...SUBJECTS] as string[]).map((subj) => {
+                  {(['الكل', ...allSubjects] as string[]).map((subj) => {
                     const active = filterSubject === subj;
                     return (
                       <button
@@ -2555,7 +2555,7 @@ const handleDeleteSubject = (subjectToDelete: string) => {
                                   : 'bg-slate-50 border-slate-300 text-slate-900'
                               }`}
                             >
-                              {SUBJECTS.map((s) => (
+                              {allSubjects.map((s) => (
                                 <option key={s} value={s}>
                                   {s}
                                 </option>
