@@ -95,14 +95,15 @@ interface UserSettings {
 // ============================================================================
 
 const STUDY_PRESETS = [25, 45, 50, 60, 90];
-
-const SUBJECTS = [
+const DEFAULT_SUBJECTS = [
   'الرياضيات',
   'العلوم والحاسوب',
   'اللغات والأدب',
   'الدراسات والبحث',
-  'مراجعة عامة',
+  'مراجعة عامة'
 ];
+
+const CUSTOM_SUBJECTS_KEY = 'jujustudy_custom_subjects_v1';
 
 const DAILY_QUOTES = [
   {
