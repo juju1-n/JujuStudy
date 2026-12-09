@@ -512,8 +512,8 @@ const handleDeleteSubject = (subjectToDelete: string) => {
   if (DEFAULT_SUBJECTS.includes(subjectToDelete)) return;
 
   setCustomSubjects((prev) => prev.filter((subj) => subj !== subjectToDelete));
-  setSelectedSubject((prev) => (prev === subjectToDelete ? 'مراجعة عامة' : prev));
-  setSubjectFilter((prev) => (prev === subjectToDelete ? 'الكل' : prev));
+  setNewTaskSubject((prev) => (prev === subjectToDelete ? 'مراجعة عامة' : prev));
+  setFilterSubject((prev) => (prev === subjectToDelete ? 'الكل' : prev));
 };
   // Navigation & Focus Mode
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
@@ -544,7 +544,7 @@ const handleDeleteSubject = (subjectToDelete: string) => {
 
   // Task Form & Filter State
   const [newTaskTitle, setNewTaskTitle] = useState('');
-  const [newTaskSubject, setNewTaskSubject] = useState(SUBJECTS[0]);
+  const [newTaskSubject, setNewTaskSubject] = useState(DEFAULT_SUBJECTS[0]);
   const [newTaskPriority, setNewTaskPriority] = useState<Priority>('medium');
   const [newTaskEstimate, setNewTaskEstimate] = useState<number>(2);
   const [filterSubject, setFilterSubject] = useState<string>('الكل');
@@ -2335,12 +2335,49 @@ const handleDeleteSubject = (subjectToDelete: string) => {
                           : 'bg-slate-50 border-slate-200 text-slate-900'
                       }`}
                     >
-                      {SUBJECTS.map((subj) => (
+                     {allSubjects.map((subj) => (
                         <option key={subj} value={subj}>
                           {subj}
                         </option>
                       ))}
                     </select>
+                    <div className="mt-2 flex items-center gap-2">
+  <input
+    type="text"
+    value={newSubjectName}
+    onChange={(e) => setNewSubjectName(e.target.value)}
+    placeholder="أضف مادة جديدة..."
+    className="w-full px-3 py-1.5 rounded-lg border text-xs outline-none"
+  />
+  <button
+    type="button"
+    onClick={handleAddSubject}
+    className="px-3 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-medium shrink-0"
+  >
+    إضافة
+  </button>
+</div>
+
+{customSubjects.length > 0 && (
+  <div className="mt-2 flex flex-wrap gap-1.5">
+    {customSubjects.map((subj) => (
+      <span
+        key={subj}
+        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border"
+      >
+        <span>{subj}</span>
+        <button
+          type="button"
+          onClick={() => handleDeleteSubject(subj)}
+          title="حذف المادة"
+          className="text-red-400 hover:text-red-300 font-bold"
+        >
+          ×
+        </button>
+      </span>
+    ))}
+  </div>
+)}
                   </div>
 
                   <div className="sm:col-span-6 md:col-span-2">
